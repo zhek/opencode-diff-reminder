@@ -30,6 +30,7 @@ Then delete this comment.
 - [ ] The branch is named as shown above, one branch per unit of work.
 - [ ] `bun test` passes.
 - [ ] `bunx tsc --noEmit` passes.
+- [ ] `bun run build` passes when runtime code or package config changes.
 - [ ] New behaviour and bug fixes come with automated tests in the same PR.
 - [ ] `README.md` is updated in English; the project has no `README.ru.md` and no `docs/` tree.
 - [ ] If entrypoints or the published package changed, the packed tarball is verified.

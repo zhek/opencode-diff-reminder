@@ -9,7 +9,7 @@ Identity is fixed: package and repository name `opencode-diff-reminder`. Do not 
 ## Non-negotiable rules
 
 - **All code must be covered by automated tests.** New functionality and bug fixes always get one — a bug-fix test must reproduce the original defect (fails before the fix, passes after). An implementation task without tests is not done.
-- **Definition of done.** `bun test` and `bunx tsc --noEmit` pass, new behaviour has a test, and a user-visible change updates `README.md` and `CHANGELOG.md` in the same commit. Documentation is part of the task, not a follow-up. A change with nothing for the user to notice — `chore`, `docs`, `refactor`, test work — does not touch `CHANGELOG.md`.
+- **Definition of done.** `bun test` and `bunx tsc --noEmit` pass, `bun run build` passes when runtime code or package config changes, new behaviour has a test, and a user-visible change updates `README.md` and `CHANGELOG.md` in the same commit. Documentation is part of the task, not a follow-up. A change with nothing for the user to notice — `chore`, `docs`, `refactor`, test work — does not touch `CHANGELOG.md`.
 - **Everything is English.** Code, identifiers, file names, `README.md`, `CHANGELOG.md`. There is no `README.ru.md` and no `docs/` tree; `README.md` is the only user-facing document.
 - **README links are absolute.** `README.md` may be published on npm and rendered outside this tree, so every Markdown link and image in it MUST be a full `https://…` URL, including the license. A relative `LICENSE` link is broken there.
 - **Changelog first, versions later.** An ordinary PR never touches the version. A user-visible change is added to `CHANGELOG.md` under `## Unreleased` at the top of the file, under the same subheadings a released entry uses: `### Added`, `### Changed`, `### Fixed`, `### Removed`. Such a PR creates no `## [X.Y.Z]` heading, adds no release link, and leaves every version field alone. The `## Unreleased` section is created by the first PR with something to put in it.
@@ -39,6 +39,7 @@ Local OpenCode testing:
 - `opencode plugin list` shows globally installed package plugins; `opencode plugin add <package>` installs a published package. Local paths are configured directly and `plugin add` does not accept tarballs or directories.
 - The single-file build is `dist/opencode-diff-reminder.js`; copy it as a physical file (not a symlink) into `~/.config/opencode/plugins/` or `.opencode/plugins/` to load it globally or per project.
 - Config changes reload plugins without a restart. Changes to unwatched local dependencies may still need `opencode service restart`; `/reload` forces a full reload.
+- After rebuilding, confirm the local install is active via `opencode plugin list` or `GET /api/plugin`; `dist/` is generated output and is never committed.
 
 Before a release, verify the packed tarball, not only the sources: `npm pack`, extract it into a temporary directory, point a `plugins` entry in `opencode.json(c)` at the extracted directory, start `opencode`, and confirm the plugin loads and its entrypoint works. `bun test` loads sources from the repo and does not catch runtime files omitted from the npm package by `files` or `.npmignore`.
 

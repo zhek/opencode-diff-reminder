@@ -17,5 +17,6 @@ A feature raises the minor version; a fix raises the patch version.
 - [ ] The commit is `chore: release X.Y.Z`.
 - [ ] `bun test` passes.
 - [ ] `bunx tsc --noEmit` passes.
+- [ ] `bun run build` produces `dist/opencode-diff-reminder.js`, and that single-file build loads in local OpenCode.
 - [ ] The packed tarball is verified: `npm pack`, extract it into a temporary directory, point a `plugins` entry in `opencode.json(c)` at the extracted directory, start `opencode`, and confirm the plugin loads and its entrypoint works; `bun test` only loads repo sources and does not catch files missing from the package.
 - [ ] `main` is green: all tests pass.

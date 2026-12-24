@@ -7,6 +7,7 @@
 - [ ] This does not add new functionality; a feature uses the feature template.
 - [ ] `bun test` passes.
 - [ ] `bunx tsc --noEmit` passes.
+- [ ] `bun run build` passes when runtime code or package config changes.
 - [ ] A code change comes with automated tests; a refactor keeps the existing tests green and does not change behaviour.
 - [ ] If the change is user-visible (for example `perf`), it is under `## Unreleased` in `CHANGELOG.md`; `chore`, `docs`, `refactor` and test work leave `CHANGELOG.md` untouched.
 - [ ] The version in `package.json` is untouched; only a release PR moves it.
