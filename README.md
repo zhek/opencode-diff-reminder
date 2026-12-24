@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/npm/l/opencode-diff-reminder)](https://github.com/zhek/opencode-diff-reminder/blob/main/LICENSE)
 [![OpenCode V2](https://img.shields.io/badge/OpenCode-V2-5b8def)](https://opencode.ai/v2/docs/)
 
+**Related diff-reminder plugins:** [Antigravity](https://github.com/zhek/antigravity-diff-reminder) · [Codex](https://github.com/zhek/codex-diff-reminder) · [Qwen](https://github.com/zhek/qwen-diff-reminder)
+
 **Claude Code-style file change reminders for OpenCode:** detects manual edits (including external paths) and injects line-numbered diffs into context, so you never have to tell the agent to re-read modified files.
 
 ## Why use it
