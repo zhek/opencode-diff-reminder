@@ -1,8 +1,8 @@
 # AGENTS.md
 
-`opencode-diff-reminder` — an OpenCode plugin (TypeScript, Bun for tests, npm for distribution).
+`opencode-diff-reminder` — an OpenCode V2 plugin (TypeScript, Bun for tests and build, npm for distribution).
 
-Repo is greenfield: only `README.md` exists; `package.json`, source, tests, and lockfile are not committed yet. Environment setup is in progress. Do not assume paths or scripts exist; verify before referencing them. The expected stack is TypeScript, Bun for tests, and npm for distribution — confirm against `package.json` once it lands.
+The repository contains the server plugin in `src/`, Bun tests in `test/`, and the npm package manifest in `package.json`. The package has one server part (`.`) using `@opencode/plugin`; do not add TUI, GUI, or RPC parts without an explicit decision. `src/index.ts` default-exports `Plugin.define({ id, setup })` with the fixed ID `opencode-diff-reminder`. Use `package.json` for the exact scripts and dependency ranges.
 
 Identity is fixed: package and repository name `opencode-diff-reminder`. Do not rename it to variants such as `opencode-code-diff-reminder`. The plugin ID is declared in the server part's `Plugin.define({ id, setup })`; choose it once and keep it stable.
 
@@ -20,13 +20,14 @@ Identity is fixed: package and repository name `opencode-diff-reminder`. Do not 
 
 ## Commands
 
-These are the expected commands once setup lands; if `package.json` scripts differ, follow `package.json` and update this file.
+These commands use Bun, not Node; follow `package.json` if scripts differ.
 
 ```bash
 bun install                   # dependencies
 bun test                      # full suite
 bun test test/<name>.test.ts  # single file
 bunx tsc --noEmit             # typecheck
+bun run build                 # single-file build in dist/
 ```
 
 The runner is **Bun**, not Node. Do not "fix" a failing test by switching runners.
@@ -36,13 +37,14 @@ Local OpenCode testing:
 - Add the checkout directory to `plugins` in `opencode.json(c)`, or place the plugin package under `.opencode/plugins/` for automatic discovery. Relative paths resolve from the config file containing the entry, and a configured local path must be a directory.
 - Passing an object entry (`{ "package": "./path", "options": { … } }`) supplies `ctx.options` during `setup`.
 - `opencode plugin list` shows globally installed package plugins; `opencode plugin add <package>` installs a published package. Local paths are configured directly and `plugin add` does not accept tarballs or directories.
+- The single-file build is `dist/opencode-diff-reminder.js`; copy it as a physical file (not a symlink) into `~/.config/opencode/plugins/` or `.opencode/plugins/` to load it globally or per project.
 - Config changes reload plugins without a restart. Changes to unwatched local dependencies may still need `opencode service restart`; `/reload` forces a full reload.
 
 Before a release, verify the packed tarball, not only the sources: `npm pack`, extract it into a temporary directory, point a `plugins` entry in `opencode.json(c)` at the extracted directory, start `opencode`, and confirm the plugin loads and its entrypoint works. `bun test` loads sources from the repo and does not catch runtime files omitted from the npm package by `files` or `.npmignore`.
 
 ## Plugin structure that matters
 
-- **No package manifest or plugin part is committed yet.** Decide and record which OpenCode V2 parts this project exports before writing entrypoints. One package has a single `package.json` and exports parts: server (`.` or `./server`), TUI (`./tui`), GUI (`./gui-experimental` pointing at `plugin.toml`), and RPC (`./rpc`). This plugin is expected to need a server part; do not add other parts without an explicit decision.
+- **This package exports one server part.** One package has a single `package.json` and exports parts: server (`.` or `./server`), TUI (`./tui`), GUI (`./gui-experimental` pointing at `plugin.toml`), and RPC (`./rpc`). This plugin exports `.` from `src/index.ts` and has no TUI, GUI, or RPC parts; do not add other parts without an explicit decision.
 - **The server part uses `@opencode/plugin`.** It default-exports `Plugin.define({ id, setup(ctx) })`; `setup` may return a cleanup function. Use the `ctx` APIs for transforms, runtime hooks (`ctx.<domain>.hook(...)`), tools, commands, sessions, storage, events, and options. Follow the V2 server guide; do not assume an API exists without checking it.
 - **The published package must include every runtime file.** Declare `"type": "module"`, `exports`, `files`, and a compatible `@opencode/plugin` dependency in `package.json`. npm's `files` field and `.npmignore` can silently drop entrypoints or referenced files.
 - **Local directories load like packages.** With a `package.json` `name` and `exports`, OpenCode loads the exported parts; without them it falls back to root `server`, `index`, `tui`, `rpc` files and `plugin.toml` for the GUI part. Do not create two root entrypoints by accident or assume one part's capabilities exist in another.
