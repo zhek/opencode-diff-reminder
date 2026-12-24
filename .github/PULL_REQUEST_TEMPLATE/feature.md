@@ -19,6 +19,8 @@
 
 - [ ] `bun test` passes.
 - [ ] `bunx tsc --noEmit` passes.
+- [ ] `bun run build` passes when runtime code or package config changes.
+- [ ] If plugin loading, hooks or the single-file entrypoint changed, the built `dist/opencode-diff-reminder.js` is loaded in local OpenCode and the new behaviour works.
 - [ ] If entrypoints or the published package changed, the packed tarball is verified: `npm pack`, extract it into a temporary directory, point a `plugins` entry in `opencode.json(c)` at the extracted directory, start `opencode`, and confirm the plugin loads and the new behaviour works; `bun test` only loads repo sources and does not catch files missing from the package.
 
 ### Documentation and changelog

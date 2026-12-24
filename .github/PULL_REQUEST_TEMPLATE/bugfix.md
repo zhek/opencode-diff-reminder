@@ -16,6 +16,8 @@ Branch: `fix/<slug>`
 - [ ] The test and the fix are in the same commit.
 - [ ] `bun test` passes.
 - [ ] `bunx tsc --noEmit` passes.
+- [ ] `bun run build` passes when runtime code or package config changes.
+- [ ] If the fix affects plugin loading or hooks, the built `dist/opencode-diff-reminder.js` is loaded in local OpenCode and the fix works.
 - [ ] If the fix is user-visible, it is under `### Fixed` in `## Unreleased` of `CHANGELOG.md`.
 - [ ] The version in `package.json` is unchanged; only a release PR moves it.
 - [ ] `README.md` is updated in English; there is no `README.ru.md` and no `docs/` tree.
