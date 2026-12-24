@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [1.0.0] — 2026-12-24
 
 ### Added
 
@@ -22,3 +22,5 @@
 - File-change reminders are also added as the last user-role message of the
   request, so the updated file content takes precedence over older `read`
   results in conversation history.
+
+[1.0.0]: https://github.com/zhek/opencode-diff-reminder/releases/tag/v1.0.0
